@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Switch Otimizer — Mais FPS para o seu Android</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Switch Otimizer: otimizador de desempenho para jogos no Android. Modo desempenho, controle de Hz, cold start, debloat e painel flutuante.">
+<meta name="theme-color" content="#07030f">
+<meta property="og:title" content="Switch Otimizer">
+<meta property="og:description" content="Mais FPS, menos lixo, mais controle.">
+<meta property="og:image" content="cover.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#07030f; --card:rgba(255,255,255,.05); --line:rgba(167,139,250,.22);
+  --text:#f3efff; --muted:#a79fc4; --violet:#8b5cf6; --blue:#38bdf8; --pink:#e879f9;
+  --grad:linear-gradient(135deg,#7c3aed,#38bdf8);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(60% 40% at 15% 0%,rgba(124,58,237,.35),transparent 70%),
+             radial-gradient(50% 40% at 100% 20%,rgba(56,189,248,.22),transparent 70%),
+             radial-gradient(60% 50% at 50% 100%,rgba(232,121,249,.16),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,3,15,.6);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px "Space Grotesk",sans-serif}
+.brand img{width:32px;height:32px;border-radius:9px}
+nav .links{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+nav .links a:hover{color:var(--text)}
+
+.hero{padding:56px 0 40px;display:grid;gap:36px;align-items:center;grid-template-columns:1.1fr .9fr}
+.pill{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:13px;color:var(--blue);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,7vw,68px);font-weight:700;letter-spacing:-.02em}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:18px;margin:18px 0 28px;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:14px;font-weight:600;border:1px solid var(--line);background:var(--card);transition:.25s}
+.btn:hover{transform:translateY(-3px);border-color:var(--violet)}
+.btn.main{background:var(--grad);border:0;box-shadow:0 10px 36px -8px rgba(124,58,237,.8)}
+.btn.main:hover{box-shadow:0 14px 44px -6px rgba(56,189,248,.7)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.cover{position:relative}
+.cover::before{content:"";position:absolute;inset:-6%;background:var(--grad);filter:blur(60px);opacity:.45;border-radius:50%}
+.cover img{position:relative;width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.cover .logo{position:absolute;right:-10px;bottom:-18px;width:34%;aspect-ratio:1;border-radius:24px;border:3px solid var(--bg);box-shadow:0 0 40px rgba(139,92,246,.7);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+section{padding:48px 0}
+.title{text-align:center;margin-bottom:34px}
+.title h2{font-size:clamp(28px,5vw,40px)}
+.title p{color:var(--muted);margin-top:8px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--violet);background:rgba(139,92,246,.1)}
+.card .ic{font-size:28px;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:rgba(139,92,246,.18);margin-bottom:14px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px}
+
+.steps{counter-reset:s;display:grid;gap:14px;max-width:640px;margin:auto}
+.step{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--grad);font:700 16px "Space Grotesk"}
+.note{max-width:640px;margin:18px auto 0;padding:14px 18px;border-radius:14px;border:1px solid rgba(250,204,21,.3);background:rgba(250,204,21,.07);color:#fde68a;font-size:14px}
+
+.social{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:680px;margin:auto}
+.soc{display:flex;align-items:center;gap:16px;padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--card);transition:.25s}
+.soc:hover{transform:translateY(-4px)}
+.soc.ig:hover{border-color:#e1306c;box-shadow:0 12px 40px -12px #e1306c}
+.soc.tt:hover{border-color:#25f4ee;box-shadow:0 12px 40px -12px #25f4ee}
+.soc svg{width:34px;height:34px;fill:currentColor;flex:none}
+svg.st{fill:none!important;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soc b{display:block;font:700 18px "Space Grotesk"}
+.soc span{color:var(--muted);font-size:14px}
+
+footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:780px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:36px}
+  .hero p{margin-inline:auto}.btns{justify-content:center}
+  .cover{max-width:380px;margin:auto}nav .links{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo-512.jpg" alt="">Switch Otimizer</a>
+  <div class="links"><a href="#recursos">Recursos</a><a href="#instalar">Instalar</a><a href="#contato">Contato</a></div>
+</div></nav>
+
+<main id="top">
+<header class="wrap hero">
+  <div>
+    <span class="pill">⚡ Otimizador para jogos no Android</span>
+    <h1>Mais FPS.<br><span class="grad">Menos lixo.</span><br>Mais controle.</h1>
+    <p>Perfil de desempenho, controle de Hz, cold start, debloat com backup e um painel flutuante para acompanhar tudo em tempo real.</p>
+    <div class="btns">
+      <a class="btn main" href="Switch-Otimizer.apk" download>
+        <svg viewBox="0 0 24 24"><path d="M12 3v10.2l3.6-3.6L17 11l-5 5-5-5 1.4-1.4 3.6 3.6V3zM5 18h14v2H5z"/></svg>Baixar APK</a>
+      <a class="btn" href="https://www.instagram.com/gui_77388/" target="_blank" rel="noopener">
+        <svg class="st" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Instagram</a>
+      <a class="btn" href="https://www.tiktok.com/@switch9471" target="_blank" rel="noopener">
+        <svg class="st" viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 11-4-4"/><path d="M14 3c.4 2.8 2.2 4.6 5 4.8"/></svg>TikTok</a>
+    </div>
+  </div>
+  <div class="cover">
+    <img src="cover.jpg" alt="Arte de apresentação do Switch Otimizer">
+    <img class="logo" src="logo-512.jpg" alt="Logo do Switch Otimizer">
+  </div>
+</header>
+
+<section id="recursos" class="wrap">
+  <div class="title"><h2>Tudo para <span class="grad">acelerar</span> seu jogo</h2><p>Ferramentas pensadas para quem joga no celular.</p></div>
+  <div class="grid">
+    <div class="card"><div class="ic">🎮</div><h3>Modo desempenho fixo</h3><p>Aplica o perfil de jogos com um toque em Ativar.</p></div>
+    <div class="card"><div class="ic">🖥️</div><h3>Controle de Hz</h3><p>Veja os Hz medidos e aplique o que quiser, com reversão automática em 6 s.</p></div>
+    <div class="card"><div class="ic">🧹</div><h3>Cold start</h3><p>Limpa a memória antes de abrir o jogo escolhido.</p></div>
+    <div class="card"><div class="ic">🗑️</div><h3>Debloat seguro</h3><p>Apps por nível de risco, com backup e restauração.</p></div>
+    <div class="card"><div class="ic">📊</div><h3>Painel flutuante</h3><p>CPU, RAM, disco, bateria, Hz e rede sobre o jogo.</p></div>
+    <div class="card"><div class="ic">🚀</div><h3>Driver de GPU</h3><p>Opção de driver de GPU no Android 10+, se o aparelho suportar.</p></div>
+  </div>
+</section>
+
+<section id="instalar" class="wrap">
+  <div class="title"><h2>Como <span class="grad">instalar</span></h2><p>Precisa de Root (Magisk, KernelSU) ou do Shizuku.</p></div>
+  <div class="steps">
+    <div class="step"><div><b>Baixe o APK</b><br><span style="color:var(--muted)">Toque em “Baixar APK” no topo da página.</span></div></div>
+    <div class="step"><div><b>Instale</b><br><span style="color:var(--muted)">Libere fontes desconhecidas se o Android pedir.</span></div></div>
+    <div class="step"><div><b>Conecte e ative</b><br><span style="color:var(--muted)">Inicie o Shizuku (ou use Root) e toque em Ativar.</span></div></div>
+  </div>
+  <p class="note">⚠️ Build de debug. Faça backup antes de desativar apps no Debloat.</p>
+</section>
+
+<section id="contato" class="wrap">
+  <div class="title"><h2>Me <span class="grad">siga</span></h2><p>Novidades e atualizações nas redes.</p></div>
+  <div class="social">
+    <a class="soc ig" href="https://www.instagram.com/gui_77388/" target="_blank" rel="noopener">
+      <svg class="st" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
+      <div><b>Instagram</b><span>@gui_77388</span></div></a>
+    <a class="soc tt" href="https://www.tiktok.com/@switch9471" target="_blank" rel="noopener">
+      <svg class="st" viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 11-4-4"/><path d="M14 3c.4 2.8 2.2 4.6 5 4.8"/></svg>
+      <div><b>TikTok</b><span>@switch9471</span></div></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Feito com 💜 por <b>switch</b> · Switch Otimizer</div></footer>
+</body>
+</html>
